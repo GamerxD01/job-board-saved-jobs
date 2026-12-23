@@ -1,0 +1,7 @@
+node_modules/
+
+# Saved jobs, written by the server
+data/
+
+.DS_Store
+Thumbs.db
