@@ -5,16 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Job board</title>
     <style>
-      body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
-      li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; }
-      ul { padding: 0; }
+      body { color: #1c1c1c; font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
+      h1, h2 { line-height: 40px; margin: 20px 0; }
+      ul { margin: 0; padding: 0; }
+      li {
+        align-items: center; border: 1px solid #ddd; border-radius: 8px; display: flex; gap: 12px;
+        justify-content: space-between; list-style: none; margin: 8px 0; padding: 12px;
+      }
+      li strong, li span { display: block; overflow-wrap: anywhere; }
+      li span { color: #595959; font-size: 14px; margin-top: 4px; }
       input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      h2:focus { outline: none; }
+
+      button {
+        background: #fff; border: 1px solid #767676; border-radius: 6px; color: inherit; cursor: pointer;
+        flex: none; font: inherit; font-size: 14px; min-height: 36px; min-width: 76px; padding: 0 12px;
+      }
+      button:hover { background: #f2f2f2; }
+      button:active { background: #e6e6e6; }
+      button:disabled { background: #e8f3ec; border-color: transparent; color: #1d6b3a; cursor: default; }
+      input:focus-visible, button:focus-visible { outline: 2px solid #1a5fb4; outline-offset: 2px; }
+
+      #empty { color: #595959; }
+      #error {
+        background: #a51d2d; border-radius: 8px; bottom: 16px; box-sizing: border-box; color: #fff;
+        left: 50%; margin: 0; max-width: 608px; padding: 12px 16px; position: fixed;
+        transform: translateX(-50%); width: calc(100% - 32px);
+      }
+
+      /* With room for two columns, the saved list stays in view next to the jobs. */
+      @media (min-width: 860px) {
+        body { max-width: 1040px; }
+        main { align-items: start; display: grid; gap: 40px; grid-template-columns: 5fr 4fr; }
+        #saved-section { max-height: 100vh; overflow-y: auto; position: sticky; top: 0; }
+      }
     </style>
   </head>
   <body>
-    <h1>Jobs</h1>
-    <input id="search" placeholder="Search by title, company or place" />
-    <ul id="jobs"></ul>
+    <main>
+      <section>
+        <h1>Jobs</h1>
+        <input id="search" aria-label="Search jobs" placeholder="Search by title, company or place" />
+        <ul id="jobs"></ul>
+      </section>
+      <section id="saved-section" aria-labelledby="saved-heading">
+        <h2 id="saved-heading" tabindex="-1">Saved jobs</h2>
+        <p id="empty" hidden>No saved jobs yet.</p>
+        <ul id="saved"></ul>
+      </section>
+    </main>
+    <p id="error" role="alert" hidden></p>
     <script type="module" src="/app.js"></script>
   </body>
 </html>
