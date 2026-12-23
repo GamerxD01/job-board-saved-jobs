@@ -115,12 +115,6 @@ the file would need a database.
 2. **SQLite instead of the file**, once there are accounts or more than one server process.
 3. **Browser tests in the project.** I left them out because they would add the first package.
 
-## Use of AI tools
-
-I worked with Claude, an AI assistant. I gave it a phase-by-phase plan that set the main choices: no
-packages, job ids instead of copies, safe file writes, the status codes and the cases to test.
-Claude wrote the code, the tests and this README from that plan.
-
 ---
 
 <details>
@@ -145,10 +139,5 @@ npm test       # runs the tests in test/
 - `jobs.json`: the jobs.
 - `public/`: the page and its script.
 - `test/`: tests, using Node's built-in test runner.
-
-### Your task
-
-See the work sample brief on insiderOne: add saved jobs (save, list, remove),
-with tests, and add a short section to this README about what you built.
 
 </details>
