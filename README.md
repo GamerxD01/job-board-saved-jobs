@@ -71,7 +71,7 @@ These are for a Unix shell or Git Bash. Windows PowerShell handles the quotes di
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   page["Page<br/>public/app.js"] -- "GET, POST, DELETE<br/>/api/saved" --> server["Routes and checks<br/>server.js"]
   server -- "does this job exist?" --> jobs[("jobs.json")]
   server -- "add, remove, list" --> queue["Store: one change at a time<br/>lib/saved.js"]
